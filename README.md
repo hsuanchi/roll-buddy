@@ -35,11 +35,17 @@ Requires [Bun](https://bun.sh) (Claude Code uses `Bun.hash` internally; Node.js 
 # Install Bun if you don't have it
 curl -fsSL https://bun.sh/install | bash
 
-# Clone and run
+# Clone and install
 git clone git@github.com:hsuanchi/roll-buddy.git
 cd roll-buddy
-bun buddy.mjs guide
+sh install.sh
+
+# Now you can use it from anywhere
+roll-buddy guide
 ```
+
+> **Why no `curl | bash` installer?** Piping remote scripts to bash executes arbitrary code without review.
+> This installer only runs from a local clone — you can read the script before running it.
 
 ### Commands
 
@@ -55,23 +61,25 @@ bun buddy.mjs guide
 
 ```bash
 # Interactive guide
-bun buddy.mjs guide
+roll-buddy guide
 
 # Find a shiny legendary dragon
-bun buddy.mjs hunt --species dragon --rarity legendary --shiny
+roll-buddy hunt --species dragon --rarity legendary --shiny
 
 # All stats above 40, epic rarity
-bun buddy.mjs hunt --rarity epic --stat-floor 40
+roll-buddy hunt --rarity epic --stat-floor 40
 
 # What do I have right now?
-bun buddy.mjs inspect
+roll-buddy inspect
 
 # Preview a specific seed
-bun buddy.mjs preview 9ab738bf-fb82-40fb-917d-0020259c8408
+roll-buddy preview 9ab738bf-fb82-40fb-917d-0020259c8408
 
 # Apply a seed (creates verified backup first)
-bun buddy.mjs stamp f853b71e-3774-4bc7-b4a8-4cc0ed266f9f
+roll-buddy stamp f853b71e-3774-4bc7-b4a8-4cc0ed266f9f
 ```
+
+You can also run directly without installing: `bun buddy.mjs guide`
 
 ### Search filters
 
@@ -113,18 +121,32 @@ bun buddy.mjs stamp f853b71e-3774-4bc7-b4a8-4cc0ed266f9f
 curl -fsSL https://bun.sh/install | bash
 git clone git@github.com:hsuanchi/roll-buddy.git
 cd roll-buddy
-bun buddy.mjs guide
+sh install.sh
 ```
 
 ### 指令
 
 ```bash
-bun buddy.mjs guide                    # 互動式嚮導
-bun buddy.mjs hunt --species dragon    # 搜索特定物種
-bun buddy.mjs inspect                  # 查看目前的 buddy
-bun buddy.mjs preview <seed>           # 預覽種子
-bun buddy.mjs stamp <seed>             # 寫入種子（自動備份）
+# 互動式嚮導
+roll-buddy guide
+
+# 搜一隻閃光傳說龍
+roll-buddy hunt --species dragon --rarity legendary --shiny
+
+# 所有屬性 40 以上的史詩寵物
+roll-buddy hunt --rarity epic --stat-floor 40
+
+# 查看目前的 buddy
+roll-buddy inspect
+
+# 預覽種子
+roll-buddy preview <seed>
+
+# 寫入種子（自動備份）
+roll-buddy stamp <seed>
 ```
+
+也可以不安裝直接執行：`bun buddy.mjs guide`
 
 ## License
 
